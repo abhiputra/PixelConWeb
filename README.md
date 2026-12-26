@@ -2,8 +2,6 @@
 
 PixelForge v1.5-beta now on browser :D
 
-![Tampilan](docs/screenshot.jpg)
-
 ## Menjalankan
 
 Klik dua kali **PixelForge Studio.bat**. Browser terbuka sendiri. Pertama kali jalan di komputer lain, file ini memasang semua yang dibutuhkan dulu (perlu Python dan internet).
