@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id" data-theme="mac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelForge Studio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path d='M0 0h8v8H0z'/><path fill='%23fff' d='M1 1h3v3H1zM4 4h3v3H4z'/></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<aside class="panel" id="left">
+  <h1>PIXEL<br>FORGE</h1>
+  <p class="tagline">pixel art studio</p>
+  <button class="primary" id="import">◈ IMPORT IMAGE</button>
+  <input type="file" id="file" accept="image/*" hidden>
+  <p class="dim center">atau drag &amp; drop / paste</p>
+  <button id="sample">Pakai gambar contoh</button>
+
+  <h2>IMAGE INFO</h2>
+  <dl id="info">
+    <dt>Source:</dt><dd id="info-source">—</dd>
+    <dt>Blocks:</dt><dd id="info-blocks">—</dd>
+    <dt>Colors:</dt><dd id="info-colors">—</dd>
+  </dl>
+
+  <h2>PALETTE</h2>
+  <div id="palettes" role="radiogroup" aria-label="Palette"></div>
+</aside>
+
+<main>
+  <div class="bar">
+    <div class="tabs" role="group" aria-label="Tampilan">
+      <button id="view-one" aria-pressed="true">PREVIEW</button>
+      <button id="view-split" aria-pressed="false">SPLIT</button>
+      <button id="view-animate" aria-pressed="false" disabled>ANIMATE</button>
+    </div>
+    <button id="theme">THEME</button>
+  </div>
+
+  <div id="preview">
+    <figure id="before" hidden><figcaption>ORIGINAL</figcaption><canvas></canvas></figure>
+    <figure id="after"><figcaption hidden>PIXELFORGE</figcaption><canvas></canvas></figure>
+    <p id="empty">[ DROP IMAGE HERE ]</p>
+  </div>
+
+  <section class="panel player" id="timeline" aria-label="Timeline" hidden>
+    <button id="play" disabled>▶ PLAY</button>
+    <button id="step-back" aria-label="Frame sebelumnya" disabled>◀</button>
+    <input type="range" id="frame" min="0" max="0" value="0" aria-label="Frame" disabled>
+    <button id="step-on" aria-label="Frame berikutnya" disabled>▶</button>
+    <output id="frame-number">—</output>
+  </section>
+</main>
+
+<aside class="panel" id="right">
+  <div class="titlebar"><span id="right-title">PROCESSING ENGINE</span></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Panel kanan">
+    <button data-page="settings">SETTINGS</button>
+    <button data-page="fx">FX</button>
+    <button data-page="motion">MOTION</button>
+  </div>
+  <div class="page" id="page-settings"></div>
+  <div class="page" id="page-fx" hidden></div>
+  <div class="page" id="page-motion" hidden></div>
+  <div class="page" id="page-vn" hidden></div>
+  <div class="page" id="page-palette" hidden></div>
+  <div class="page" id="page-shader" hidden></div>
+</aside>
+
+<footer>
+  <p id="status" role="status">◈ READY — Import gambar buat mulai</p>
+  <button data-page="vn">◈ VN</button>
+  <button data-page="palette">◈ PALETTE</button>
+  <button data-page="shader">◈ SHADER</button>
+  <button id="save-grid" disabled>◈ SAVE 1:1 GRID</button>
+  <button id="save-big" class="primary" disabled>◈ EXPORT PNG</button>
+</footer>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
